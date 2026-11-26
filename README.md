@@ -1,4 +1,4 @@
-# HOOMAN SIM
+# intern SIM
 
 A self-contained AGIBOT X2 Ultra simulation project for MuJoCo and ROS 2 Jazzy.
 It includes the official robot model, a furnished lab world, joint-state access,

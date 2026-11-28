@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=AGIBOT X2 Simulator
+Comment=Open the AGIBOT X2 simulator and control dashboard
+Exec=python3 -c "import os,subprocess,sys,urllib.parse; p=urllib.parse.unquote(urllib.parse.urlparse(sys.argv[1]).path); subprocess.Popen([os.path.join(os.path.dirname(p), 'Launch AGIBOT X2.sh')])" %k
+Icon=applications-engineering
+Terminal=false
+Categories=Science;Robotics;
+StartupNotify=true
+

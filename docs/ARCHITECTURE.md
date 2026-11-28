@@ -1,7 +1,7 @@
 # Architecture
 
 ```text
-keyboard / GUI / ROS 2
+keyboard / connected GUI + viewer / ROS 2
           │
           ▼
   velocity + mode commands
@@ -28,4 +28,8 @@ controller.
 
 The ROS bridge keeps MuJoCo in-process. It publishes joint and IMU state and
 accepts velocity, mode, reset, and single-point joint trajectory commands.
+
+The Tkinter dashboard and MuJoCo viewer also share one in-process simulation.
+The viewer owns stepping while it is open; if it is closed, the dashboard keeps
+the simulation running headlessly and can reopen the same viewer state.
 

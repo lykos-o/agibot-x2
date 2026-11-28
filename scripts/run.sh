@@ -4,12 +4,9 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
 
-if [[ -f /opt/ros/jazzy/setup.bash ]]; then
-  # shellcheck disable=SC1091
-  set +u
-  source /opt/ros/jazzy/setup.bash
-  set -u
-fi
+# shellcheck disable=SC1091
+source "${SCRIPT_DIR}/detect_ros.sh"
+hooman_source_ros || true
 
 if [[ ! -x "${PROJECT_DIR}/.venv/bin/python" ]]; then
   echo "Missing project environment. Run ${PROJECT_DIR}/scripts/setup.sh first." >&2

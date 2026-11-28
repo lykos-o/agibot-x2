@@ -36,6 +36,10 @@ class HoomanSimulation:
     def timestep(self) -> float:
         return float(self.robot.model.opt.timestep)
 
+    @property
+    def viewer_is_running(self) -> bool:
+        return self._viewer is not None
+
     def reset(self) -> None:
         with self._lock:
             self.controller.reset()
@@ -51,6 +55,10 @@ class HoomanSimulation:
     def set_joint_target(self, name: str, value: float) -> None:
         with self._lock:
             self.controller.set_joint_target(name, value)
+
+    def set_balance_assist(self, enabled: bool) -> None:
+        with self._lock:
+            self.controller.balance_assist = enabled
 
     def step(self) -> None:
         with self._lock:

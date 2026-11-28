@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>hooman_sim</name>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <description>AGIBOT X2 MuJoCo simulator and ROS 2 bridge.</description>
   <maintainer email="maintainers@example.com">HOOMAN SIM contributors</maintainer>
   <license>MIT</license>

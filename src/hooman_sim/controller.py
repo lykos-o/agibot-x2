@@ -164,8 +164,6 @@ class X2Controller:
         qpos = int(self.robot.model.jnt_qposadr[self.robot.floating_joint_id])
         dof = int(self.robot.model.jnt_dofadr[self.robot.floating_joint_id])
         data = self.robot.data
-        data.qpos[qpos] += world_vx * dt
-        data.qpos[qpos + 1] += world_vy * dt
         data.qpos[qpos + 2] = 0.68
         half_yaw = 0.5 * self._desired_yaw
         data.qpos[qpos + 3 : qpos + 7] = (

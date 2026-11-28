@@ -1,6 +1,7 @@
 # intern SIM
 
-A self-contained AGIBOT X2 Ultra simulation project for MuJoCo and ROS 2 Jazzy.
+A self-contained AGIBOT X2 Ultra simulation project for MuJoCo and ROS 2
+Jazzy/Humble.
 It includes the official robot model, a furnished lab world, joint-state access,
 torque-limited control, assisted standing, a procedural walking demo, keyboard
 control, a desktop dashboard, and a ROS 2 bridge.
@@ -18,16 +19,56 @@ control, a desktop dashboard, and a ROS 2 bridge.
 - ROS 2 `/cmd_vel`, joint trajectory, joint-state, and IMU integration
 - Automated model and controller smoke tests
 
-## Quick start
+## Easiest launch (recommended)
 
-Ubuntu 24.04, ROS 2 Jazzy, Python 3.12, and MuJoCo are the tested environment.
+This path is intended for someone who does not use the terminal:
+
+1. Keep the complete downloaded repository in one folder.
+2. Double-click **`Launch AGIBOT X2.sh`** and choose **Run** if Ubuntu asks.
+3. On the first launch, wait while the local Python environment is prepared.
+4. The control dashboard and connected 3D robot view open automatically.
+
+Ubuntu may treat `.desktop` files as untrusted after a download. An additional
+**`Launch AGIBOT X2.desktop`** launcher is included; right-click it and choose
+**Allow Launching** once if that option is shown. The `.sh` launcher works
+without installing anything outside the project folder.
+
+The launcher shows a clear message when a system package is missing. The normal
+Ubuntu Desktop prerequisites are:
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-venv python3-tk libgl1-mesa-dri
+```
+
+Setup details are written to `.logs/launcher.log` without cluttering the desktop.
+
+## Supported Ubuntu versions
+
+| Ubuntu | Python | Recommended ROS 2 | Support |
+|---|---|---|---|
+| 24.04 LTS | 3.12 | Jazzy | Tested |
+| 22.04 LTS | 3.10 | Humble | Supported |
+
+ROS 2 is optional for the viewer, GUI, keyboard control, and headless simulation.
+The launch scripts automatically detect Jazzy or Humble and prefer the release
+matching the host Ubuntu version. ROS topics and `ros2 launch` require ROS 2 to
+be installed.
+
+## Terminal quick start
+
 From this folder:
 
 ```bash
-./scripts/setup.sh
+./scripts/setup.sh --dev
 ./scripts/test.sh
-./scripts/run.sh --mode viewer
+./scripts/run.sh --mode gui
 ```
+
+The GUI opens the MuJoCo 3D viewer automatically. It provides standing, walking,
+idle, stopping, resetting, quick direction buttons, precise speed sliders, and a
+balance-assist toggle. Closing the 3D window does not close the dashboard; use
+**Open / reopen 3D view** to bring it back.
 
 The runner enables CPU/software OpenGL by default because the development VM's
 VMware graphics path flickers. On a machine with working GPU acceleration:
@@ -69,6 +110,12 @@ Desktop dashboard:
 ./scripts/run.sh --mode gui
 ```
 
+Dashboard without automatically opening the 3D window:
+
+```bash
+./scripts/run.sh --mode gui --no-viewer
+```
+
 Disable the virtual balance aid for controller research:
 
 ```bash
@@ -82,6 +129,9 @@ Start the node:
 ```bash
 ./scripts/ros.sh
 ```
+
+On Ubuntu 24.04 this sources `/opt/ros/jazzy`; on Ubuntu 22.04 it sources
+`/opt/ros/humble`. An already sourced `ROS_DISTRO` takes priority.
 
 In another ROS-sourced terminal, drive it with:
 
@@ -127,7 +177,7 @@ tests/                     Automated smoke tests
 third_party/agibot_x2_urdf Official X2 v1.3 model and upstream license
 ```
 
-Generated folders (`.venv`, `build`, `install`, and `log`) stay inside this
+Generated folders (`.venv`, `.logs`, `build`, `install`, and `log`) stay inside this
 project but are ignored by Git. Do not upload the virtual environment; GitHub
 users can recreate it with `./scripts/setup.sh`.
 

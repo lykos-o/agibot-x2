@@ -21,6 +21,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--lateral", type=float, default=0.0, help="Lateral target speed in m/s")
     parser.add_argument("--yaw", type=float, default=0.0, help="Yaw target rate in rad/s")
     parser.add_argument("--world", default=str(DEFAULT_WORLD))
+    parser.add_argument("--no-viewer", action="store_true", help="GUI only: do not open 3D view")
     parser.add_argument(
         "--realtime", action="store_true", help="Pace headless simulation to wall time"
     )
@@ -48,7 +49,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.mode == "gui":
         from .gui import main as gui_main
 
-        return gui_main(["--world", args.world])
+        gui_args = ["--world", args.world]
+        if args.no_viewer:
+            gui_args.append("--no-viewer")
+        return gui_main(gui_args)
     if args.mode == "ros":
         from .ros_bridge import main as ros_main
 

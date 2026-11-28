@@ -19,7 +19,7 @@ def test_walk_command_generates_bounded_state(sim) -> None:
     state = sim.run_headless(1.0)
     assert state.mode == "walk"
     assert sim.state_is_finite()
-    assert state.base_position[0] > 0.10
+    assert 0.10 < state.base_position[0] < 0.20
     assert state.base_position[2] == 0.68
     assert all(math.isfinite(value) for value in state.joint_positions.values())
     for name, value in state.joint_positions.items():
